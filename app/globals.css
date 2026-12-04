@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/*
+ * No dark-mode override on purpose: every component is styled light
+ * (bg-white cards on a bg-slate-50 page), so a prefers-color-scheme
+ * block here would only half-apply and produce a broken mixed theme.
+ * Likewise there is no `body` font/background rule — the <body> in
+ * app/layout.tsx already sets bg-slate-50, text-slate-900 and font-sans
+ * via Tailwind, which wins over an element selector.
+ */
+
+/*
+ * Respect reduced-motion: the progress-bar fill, card hover lift and
+ * loading skeletons all animate. When the user prefers reduced motion,
+ * collapse those animations to near-instant so nothing slides or pulses.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
